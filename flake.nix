@@ -35,10 +35,53 @@
             export BUNDLE_PATH="$PWD/vendor/bundle"
 
             if ! bundle check >/dev/null 2>&1; then
-              echo "Run 'bundle install' to install Jekyll and the GitHub Pages plugins."
+              echo "Run 'nix run .#install' to install Jekyll and the GitHub Pages plugins."
             fi
-            echo "Serve locally with: bundle exec jekyll serve --livereload"
+            echo "Serve locally with: nix run"
           '';
+        };
+      });
+
+      apps = forAllSystems (pkgs: {
+        default = {
+          type = "app";
+          meta.description = "Serve the site locally with live reload";
+          program = pkgs.lib.getExe (
+            pkgs.writeShellApplication {
+              name = "serve";
+              runtimeInputs = with pkgs; [
+                ruby
+                bundler
+                git
+              ];
+              text = ''
+                cd "$(git rev-parse --show-toplevel)"
+                export BUNDLE_PATH="$PWD/vendor/bundle"
+
+                if ! bundle check >/dev/null 2>&1; then
+                  echo "Gems are missing. Run: nix run .#install" >&2
+                  exit 1
+                fi
+                exec bundle exec jekyll serve --livereload "$@"
+              '';
+            }
+          );
+        };
+
+        install = {
+          type = "app";
+          meta.description = "Install Jekyll and the GitHub Pages gems";
+          program = pkgs.lib.getExe (
+            pkgs.writeShellApplication {
+              name = "install-gems";
+              runtimeInputs = [ pkgs.git ];
+              # Runs in the dev shell so native extensions find its compiler and libraries.
+              text = ''
+                cd "$(git rev-parse --show-toplevel)"
+                exec nix develop -c bundle install "$@"
+              '';
+            }
+          );
         };
       });
 
