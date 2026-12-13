@@ -33,9 +33,9 @@ minima:
   show_excerpts: true
   skin: solarized-dark
   social_links:
-      - title: sabrsorensen at GitHub
-        icon: github
-        url: "https://github.com/sabrsorensen/"
+    - title: sabrsorensen at GitHub
+      icon: github
+      url: "https://github.com/sabrsorensen/"
 
 exclude:
   - flake.nix

@@ -1,0 +1,18 @@
+// Note boxes, like GitHub's "> [!NOTE]" alerts, which kramdown doesn't
+// support. In a post, put {: .note} on the line right after a quote:
+//
+//   > **Note:** Something worth calling out.
+//   {: .note}
+
+blockquote.note {
+  border-left: 4px solid #268bd2; // solarized blue
+  background: rgba(38, 139, 210, 0.1);
+  border-radius: 4px;
+  padding: 10px 15px;
+  color: inherit;
+  font-style: normal;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
