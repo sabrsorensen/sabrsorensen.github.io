@@ -32,7 +32,8 @@
           ];
 
           shellHook = ''
-            export BUNDLE_PATH="$PWD/vendor/bundle"
+            # Native gems must be rebuilt when the Nix Ruby derivation changes.
+            export BUNDLE_PATH="$PWD/vendor/bundle/${builtins.baseNameOf pkgs.ruby.outPath}"
 
             if ! bundle check >/dev/null 2>&1; then
               echo "Run 'nix run .#install' to install Jekyll and the GitHub Pages plugins."
@@ -56,7 +57,7 @@
               ];
               text = ''
                 cd "$(git rev-parse --show-toplevel)"
-                export BUNDLE_PATH="$PWD/vendor/bundle"
+                export BUNDLE_PATH="$PWD/vendor/bundle/${builtins.baseNameOf pkgs.ruby.outPath}"
 
                 if ! bundle check >/dev/null 2>&1; then
                   echo "Gems are missing. Run: nix run .#install" >&2
