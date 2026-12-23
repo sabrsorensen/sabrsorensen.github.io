@@ -36,6 +36,9 @@ minima:
     - title: sabrsorensen at GitHub
       icon: github
       url: "https://github.com/sabrsorensen/"
+    - title: sabrsorensen's resume
+      icon: file
+      url: "https://sabrsorensen.github.io/online-cv"
 
 exclude:
   - flake.nix
